@@ -2,11 +2,11 @@
 import {db} from "../db/db.js"
 import { UserTable } from "../models/user.model.js"
 import 'dotenv/config';
-import { SignUpPostRequest ,LoginPostRequest } from "../utils/validations.js"
+import { SignUpPostRequest ,LoginPostRequest } from "../validations/user.validation.js"
 import { hashPassword } from "../utils/Hash.js"
 import {getUserByEmail} from"../services/user.services.js"
-
-import  jwt  from "jsonwebtoken"
+import { generateToken } from "../utils/token.js"
+// import  jwt  from "jsonwebtoken"
 
 export async function createUser(req,res){
 
@@ -24,7 +24,7 @@ if(existingUser){
     })
 }
 const {salt,password:HashPassword} = hashPassword(password)
-console.log(createUser(validationResult.data))                  
+// console.log(createUser(validationResult.data))                  
 const [user] = await db.insert(UserTable).values({
 email,
 firstName,
@@ -44,7 +44,7 @@ export async function LoginUser(req,res){
     }
 const {email,password} = validationResult.data 
 
-const user = getUserByEmail(email)
+const [user] = await getUserByEmail(email)
 
 if(!user){
     return res.status(400).json({"error":"User Does not Exist"})
@@ -57,6 +57,6 @@ if(user.password !== HashedPassword){
     })
 
 }
-const token =  jwt.sign({id:user.id},process.env.JWT_Secret)
+const token =await  generateToken({id:user.id})
 return res.json({token})
 }
