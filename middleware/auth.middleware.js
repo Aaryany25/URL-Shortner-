@@ -1,4 +1,4 @@
-import {} from "../utils/token.js"
+import {verifyToken} from "../utils/token.js"
 export function authMiddleware(req,res,next){
     const authHeader = req.headers["authorization"]
 if(!authHeader) return next()
