@@ -1,11 +1,12 @@
 import express from "express";
+import {EnsureAuth} from "../middleware/auth.middleware.js"
 import {GetShortURL,GetAllShortURL,RedirectToLongURL,DeleteShortURL} from "../controller/url.controller.js"
 const router = express.Router();
 
 
-router.post("/shorten",GetShortURL)
-router.get("/urls",GetAllShortURL)
-router.delete("/:id",DeleteShortURL)
+router.post("/shorten",EnsureAuth,GetShortURL)
+router.get("/urls",EnsureAuth,GetAllShortURL)
+router.delete("/:id",EnsureAuth,DeleteShortURL)
 
 
 router.get("/:code",RedirectToLongURL)

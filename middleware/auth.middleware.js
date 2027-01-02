@@ -10,3 +10,12 @@ const payload = verifyToken(token)
 req.user = payload 
 next()
 }
+
+export function EnsureAuth(req,res,next){
+    const userId = req.user?.id
+
+if(!userId) return res.status(401).json({error:"Unauthorized"})
+
+    return req.user?.id
+next()
+}

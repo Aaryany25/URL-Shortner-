@@ -1,13 +1,10 @@
 import {db} from "../db/db.js"
 import  createUrlSchema from "../validations/request.validation.js"
-
 import {urlTable} from "../models/index.js"
 import {nanoid} from "nanoid"
 import {eq,and} from "drizzle-orm"
 const GetShortURL =async(req,res)=>{
-const userId = req.user?.id
 
-if(!userId) return res.status(401).json({error:"Unauthorized"})
 
     const validationResult = await createUrlSchema.safeParseAsync(req.body)
 
@@ -47,21 +44,21 @@ return res.redirect(result.targetURL)
 }
 
 const GetAllShortURL =async()=>{
-const userId = req.user?.id
 
-if(!userId) return res.status(401).json({error:"Unauthorized"})
 
     const codes = await db.select().from(urlTable).where(eq(urlTable.UserId,userId))
 
     return res.json({codes})
 }
 const DeleteShortURL =async(req,res)=>{
-      const userId = req.user?.id
-
-if(!userId) return res.status(401).json({error:"Unauthorized"})
+   
 const id = req.params.id
 const result = await db.delete(urlTable).where(and(eq(urlTable.id,id),eq(urlTable.UserId,userId)))
 
 return res.status(200).json({message:"URL deleted successfully"})
 }
+
+// const UpdateShortURL= async(req,res)=>{
+
+// } 
 export {GetShortURL,RedirectToLongURL,GetAllShortURL,DeleteShortURL}
